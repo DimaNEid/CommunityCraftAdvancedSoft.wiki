@@ -260,3 +260,29 @@ The Booking Management API facilitates users to book resources like materials, m
 
 ## Test:
 For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35BbPS3). For test code in addition to APIs, see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
+
+
+***
+
+
+## Create a Borrow
+
+**Endpoint:** `POST /borrow`
+
+**Authorization:** JWT required.
+
+**Description:** This endpoint allows a user to create a borrow record for a material.
+
+**Body Parameters:**
+- `MaterialID`: Integer (required) - The ID of the material to borrow.
+
+### Responses
+- **Success**: `201 Created` - Borrow created successfully.
+- **Error**: `404 Not Found` - Material not found or not available.
+- **Error**: `500 Internal Server Error` - Server-side error during the borrow creation process or transaction.
+
+---
+
+## Test:
+For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35Bbjbm). For test code in addition to APIs, see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
+
