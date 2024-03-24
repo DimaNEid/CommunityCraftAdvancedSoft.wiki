@@ -2,10 +2,8 @@
 
 
 ## **Token Verification Middleware**
-`verifyToken.js`
 
-* This middleware is responsible for verifying the JSON Web Tokens (JWT) attached to the incoming requests. It ensures that the request is authenticated.
-
+`verifyToken.js` middleware is responsible for verifying the JSON Web Tokens (JWT) attached to the incoming requests. It ensures that the request is authenticated.
 
 ### **Usage:**
 * Include verifyToken in your route definition to protect endpoints:
@@ -17,7 +15,6 @@
 
 ### Description:
 * The verifyToken middleware performs the following checks:
-
 1. Extracts the token from the Authorization header.
 2. If a token is not provided, it responds with HTTP 401, indicating that access is denied.
 3. If a token is present, it attempts to verify the token with the secret key.
@@ -29,10 +26,7 @@
 
 ## User Session Check Middleware
 
-`checkLoggedIn.js`
-
-This middleware checks whether the user has been authenticated and a user session exists.
-
+`checkLoggedIn.js`middleware checks whether the user has been authenticated and a user session exists.
 
 ### **Usage:**
 `checkLoggedIn.js` 
@@ -52,10 +46,11 @@ This middleware checks whether the user has been authenticated and a user sessio
 
 ***
 
-# Scheduled Task for Expired Borrow Records
+# Scheduler Tasks 
 
-`cronJobs.js`
-* This script contains a scheduled task to update borrow records that have expired.
+## Expired Borrow Records scheduler
+
+`cronJobs.js` script contains a scheduled task to update borrow records that have expired.
 
 **### Description**
 * The scheduled task performs these steps:
@@ -69,10 +64,27 @@ This middleware checks whether the user has been authenticated and a user sessio
 ***
 
 
-# Email Notification Service
+## Email Notification Service
 
 
-`emailNotificationService.js`
-*This service provides functionality to send emails, typically used for notifications such as due date reminders or confirmations. 
+`emailNotificationService.js` service provides functionality to send emails, typically used for notifications such as due date reminders or confirmations. 
 
+**### Description:**
+* The email notification service performs these actions:
 
+1. Configures a transport mechanism with nodemailer using credentials from the environment/config file.
+2. Defines the sendEmail function that takes recipient details and email content to send emails.
+3. Uses a promise to handle the asynchronous operation of sending an email.
+
+### **Usage:**
+* Call sendEmail with the recipient's email, subject, and text content:
+`const sendEmail = require('schedulers/emailNotificationService');`
+`sendEmail('user@example.com', 'Subject', 'Hello, this is a test email.').then(() => {
+  console.log('Email sent successfully');
+}).catch(error => {
+  console.error('Error sending email:', error);
+});`
+
+**Notes**:
+1. Ensure that the email service, user, and password are correctly set in the configuration file.
+2. Handle the promise returned by sendEmail to catch any errors during the email sending process.
