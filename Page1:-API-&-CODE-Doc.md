@@ -57,15 +57,22 @@ This middleware checks whether the user has been authenticated and a user sessio
 `cronJobs.js`
 * This script contains a scheduled task to update borrow records that have expired.
 
-Description
-The scheduled task performs these steps:
+**### Description**
+* The scheduled task performs these steps:
 
-Executes an SQL statement to mark borrow records as expired where the end date is in the past and not already marked expired.
-Upon successful update, it retrieves and returns the IDs of the updated borrow records.
-Notes
-Make sure the database connection string is correctly configured.
-The function updateExpiredBorrows returns a promise, making it easy to integrate with other asynchronous operations.
+1. Executes an SQL statement to mark borrow records as expired where the end date is in the past and not already marked expired.
+2. Upon successful update, it retrieves and returns the IDs of the updated borrow records.
+3. Make sure the database connection string is correctly configured.
+4. The function updateExpiredBorrows returns a promise, making it easy to integrate with other asynchronous operations.
 
 
+***
+
+
+# Email Notification Service
+
+
+`emailNotificationService.js`
+*This service provides functionality to send emails, typically used for notifications such as due date reminders or confirmations. 
 
 
