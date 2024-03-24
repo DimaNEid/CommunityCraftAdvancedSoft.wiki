@@ -1,7 +1,7 @@
 # Middleware Documentation 
 
 
-## Token Verification Middleware> 
+**## Token Verification Middleware>** 
 
 `verifyToken.js` middleware is responsible for verifying the JSON Web Tokens (JWT) attached to the incoming requests. It ensures that the request is authenticated.
 
@@ -24,7 +24,7 @@
 
 ***
 
-## User Session Check Middleware> 
+**## User Session Check Middleware> **
 
 `checkLoggedIn.js`middleware checks whether the user has been authenticated and a user session exists.
 
@@ -69,14 +69,13 @@
 
 `emailNotificationService.js` service provides functionality to send emails, typically used for notifications such as due date reminders or confirmations. 
 
-**### Usage:**
+### **Usage:**
 * The email notification service performs these actions:
 
 1. Configures a transport mechanism with nodemailer using credentials from the environment/config file.
 2. Defines the sendEmail function that takes recipient details and email content to send emails.
 3. Uses a promise to handle the asynchronous operation of sending an email.
 
-### **Usage:**
 * Call sendEmail with the recipient's email, subject, and text content:
 `const sendEmail = require('schedulers/emailNotificationService');`
 `sendEmail('user@example.com', 'Subject', 'Hello, this is a test email.').then(() => {
