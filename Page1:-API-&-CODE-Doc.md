@@ -197,4 +197,72 @@ Ensure all routes are correctly mounted in the main application file, and the da
 [Resources.postman_collection](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
 
 
+***
+
+# Booking Management API
+
+## Overview
+The Booking Management API facilitates users to book resources like materials, manage existing bookings, and view all bookings. Authentication via JSON Web Token (JWT) is required for all endpoints.
+
+---
+
+## API Endpoints
+
+### Book a Resource
+
+- **Endpoint**: `POST /`
+  
+  **Authorization**: JWT required.
+
+  **Description**: This endpoint allows a user to book a resource by specifying the material ID.
+
+  **Body Parameters**:
+
+  - `MaterialID`: Integer (required) - The ID of the material to book.
+
+  **Responses**:
+
+  ```plaintext
+  - Success: 200 OK - Returns a booking confirmation with the booking ID.
+  - Error: 400 Bad Request - MaterialID is missing or invalid.
+  - Error: 500 Internal Server Error - Server-side error during the booking process.
+
+## Delete a Booking
+
+**Endpoint:** `DELETE /:bookID`
+
+**Authorization:** JWT required.
+
+**Description:** This endpoint allows a user to delete their booking by providing the booking ID.
+
+**URL Parameters:**
+- `bookID`: Integer (required) - The unique identifier for the booking.
+
+**Responses:**
+
+```plaintext
+- **Success**: `200 OK` - Returns a confirmation of deletion.
+- **Error**: `404 Not Found` - Booking ID not found or user does not have permission to delete.
+- **Error**: `500 Internal Server Error` - Server-side error during the deletion process.
+
+## List All Bookings
+
+**Endpoint:** `GET /`
+
+**Authorization:** JWT required.
+
+**Description:** Retrieve all bookings made by the user.
+
+### Responses
+
+```plaintext
+- **Success**: `200 OK` - Returns an array of all booking records.
+- **Error**: `404 Not Found` - No bookings found.
+- **Error**: `500 Internal Server Error` - Server-side error during the retrieval of bookings.
+
+---
+
+## Test:
+For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35BbPS3). And for test code in addition to APIs, [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
+
 
