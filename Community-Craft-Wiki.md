@@ -62,7 +62,7 @@ The application follows a modular structure, with different functionalities enca
 
 * _**nodemailer**_: A module for Node.js applications to allow easy email sending. The application uses nodemailer to automate sending emails for account verification, password resets, or any other email-based interactions.
 
-* _** nodemon**_: A utility that will monitor for any changes in your source and automatically restart your server. It's used during development to avoid manually restarting the Node.js server after each change.
+* _**nodemon**_: A utility that will monitor for any changes in your source and automatically restart your server. It's used during development to avoid manually restarting the Node.js server after each change.
 
 * _**passport**_: An authentication middleware for Node.js. Extremely flexible and modular, passport can be unobtrusively dropped into any Express-based web application. It is used for handling user authentication in this application.
 
