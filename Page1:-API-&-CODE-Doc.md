@@ -238,9 +238,7 @@ The Booking Management API facilitates users to book resources like materials, m
 **URL Parameters:**
 - `bookID`: Integer (required) - The unique identifier for the booking.
 
-**Responses:**
-
-```plaintext
+### Responses
 - **Success**: `200 OK` - Returns a confirmation of deletion.
 - **Error**: `404 Not Found` - Booking ID not found or user does not have permission to delete.
 - **Error**: `500 Internal Server Error` - Server-side error during the deletion process.
@@ -254,8 +252,6 @@ The Booking Management API facilitates users to book resources like materials, m
 **Description:** Retrieve all bookings made by the user.
 
 ### Responses
-
-```plaintext
 - **Success**: `200 OK` - Returns an array of all booking records.
 - **Error**: `404 Not Found` - No bookings found.
 - **Error**: `500 Internal Server Error` - Server-side error during the retrieval of bookings.
@@ -263,6 +259,4 @@ The Booking Management API facilitates users to book resources like materials, m
 ---
 
 ## Test:
-For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35BbPS3). And for test code in addition to APIs, [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-
-
+For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35BbPS3). For test code in addition to APIs, see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
