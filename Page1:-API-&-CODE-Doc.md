@@ -52,7 +52,7 @@
 
 `cronJobs.js` script contains a scheduled task to update borrow records that have expired.
 
-**### Description**
+### **Description:**
 * The scheduled task performs these steps:
 
 1. Executes an SQL statement to mark borrow records as expired where the end date is in the past and not already marked expired.
@@ -76,7 +76,7 @@
 2. Defines the sendEmail function that takes recipient details and email content to send emails.
 3. Uses a promise to handle the asynchronous operation of sending an email.
 
-**### Usage:**
+### **Usage:**
 * Call sendEmail with the recipient's email, subject, and text content:
 `const sendEmail = require('schedulers/emailNotificationService');`
 `sendEmail('user@example.com', 'Subject', 'Hello, this is a test email.').then(() => {
