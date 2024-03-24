@@ -51,23 +51,23 @@ The application follows a modular structure, with different functionalities enca
 
 * _**express**_: A fast, unopinionated, minimalist web framework for Node.js. It is used as the backbone of the application, providing robust routing and the ability to handle HTTP requests and responses with ease.
 
-* express-session: Simple session middleware for Express. This project uses it to create session cookies for tracking user sessions, a crucial part of the authentication flow.
+* _**express-session**_: Simple session middleware for Express. This project uses it to create session cookies for tracking user sessions, a crucial part of the authentication flow.
 
-* jsonwebtoken: An implementation of JSON Web Tokens. This module is used in the project to create and verify tokens, which are used for securing routes and verifying that the request is made by an authenticated user.
+* _**jsonwebtoken**_: An implementation of JSON Web Tokens. This module is used in the project to create and verify tokens, which are used for securing routes and verifying that the request is made by an authenticated user.
 
-* MySQL: A Node.js driver for MySQL. It is used to connect to your MySQL database from your Node.js application and execute queries.
+* _**MySQL**_: A Node.js driver for MySQL. It is used to connect to your MySQL database from your Node.js application and execute queries.
 
-* node-cron:A task scheduler in pure JavaScript for Node.js based on cron syntax. In this application, node-cron is used to schedule routine tasks (such as sending out email notifications) at specified times.
+* _**node-cron**_:A task scheduler in pure JavaScript for Node.js based on cron syntax. In this application, node-cron is used to schedule routine tasks (such as sending out email notifications) at specified times.
 
-* nodemailer: A module for Node.js applications to allow easy email sending. The application uses nodemailer to automate sending emails for account verification, password resets, or any other email-based interactions.
+* _**nodemailer**_: A module for Node.js applications to allow easy email sending. The application uses nodemailer to automate sending emails for account verification, password resets, or any other email-based interactions.
 
-* nodemon: A utility that will monitor for any changes in your source and automatically restart your server. It's used during development to avoid manually restarting the Node.js server after each change.
+* _** nodemon**_: A utility that will monitor for any changes in your source and automatically restart your server. It's used during development to avoid manually restarting the Node.js server after each change.
 
-* passport: An authentication middleware for Node.js. Extremely flexible and modular, passport can be unobtrusively dropped into any Express-based web application. It is used for handling user authentication in this application.
+* _**passport**_: An authentication middleware for Node.js. Extremely flexible and modular, passport can be unobtrusively dropped into any Express-based web application. It is used for handling user authentication in this application.
 
-* passport-local: A Passport strategy for authenticating with a username and password. This module allows you to set up local authentication within the application.
+* _**passport-local**_: A Passport strategy for authenticating with a username and password. This module allows you to set up local authentication within the application.
 
-* sequelize: A promise-based Node.js ORM for Postgres, MySQL, MariaDB, SQLite, and Microsoft SQL Server. It supports transactions, relations, eager and lazy loading, read replication and more. This project uses Sequelize to handle all database operations in an abstracted way, allowing for easier maintenance and scaling.
+* _**sequelize**_: A promise-based Node.js ORM for Postgres, MySQL, MariaDB, SQLite, and Microsoft SQL Server. It supports transactions, relations, eager and lazy loading, read replication and more. This project uses Sequelize to handle all database operations in an abstracted way, allowing for easier maintenance and scaling.
 
 
  
