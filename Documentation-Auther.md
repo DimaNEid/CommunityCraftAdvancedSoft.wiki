@@ -1,1 +1,0 @@
-![](https://github.com/DimaNEid/CommunityCraftAdvancedSoft/blob/main/_ca5bf2d5-19f0-4975-bdd0-1fb3be8edfd7.jpeg?raw=true)
