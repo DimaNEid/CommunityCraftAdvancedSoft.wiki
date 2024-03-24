@@ -92,7 +92,16 @@ Check out the main branch for the latest stable version.
 * **RESTful APIs**: When writing controllers for our REST API, ensure that endpoints are stateless and resources are properly named.
 * **Code Formatting**: Use consistent formatting in line with the existing code, including indentation, spacing, and bracket placement.
 * **Naming Conventions**: Use clear and descriptive names for functions, variables, classes, and other elements.
-* ** Comments and Documentation**: Comment your code where necessary, explaining the 'why' behind complex logic. Update the README and other documentation as needed.
+* **Comments and Documentation**: Comment your code where necessary, explaining the 'why' behind complex logic. Update the README and other documentation as needed.
+
+
+***
+
+**## License**
+Licensed under ISC: Permission to use, copy, modify, and distribute in any medium without fee. The project is provided "as is" without warranty. Copyright notice and license must be included in all copies.
+
+
+
 
 
  
