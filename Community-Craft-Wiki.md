@@ -38,9 +38,36 @@ The application follows a modular structure, with different functionalities enca
 * routes: Defines the application's routes and their corresponding handlers.
 * schedulers: Contains scheduled jobs that run at predefined times.
 
-**
+## Dependencies
+* bcrypt: A library to help you hash passwords. In this project, bcrypt is used for securely storing user passwords. Before saving a user's password to the database, it is hashed, making it secure even if the database is compromised.
 
+* body-parser:Middleware that parses incoming request bodies before your handlers, available under the req.body property. It is particularly pivotal in this application for parsing JSON payloads and URL-encoded data.
 
+* connect-session-sequelize: A SQL session store using Sequelize. It is used to store session data in your Sequelize database, ensuring that session information is persistent across server restarts and distributed deployment.
+
+* cors: Package for providing a Connect/Express middleware that can be used to enable Cross-Origin Resource Sharing (CORS) with various options. It allows you to specify which domains can access your API for cross-origin requests, enhancing security while allowing API consumption from authorized origins.
+
+* dotenv: A zero-dependency module that loads environment variables from a .env file into process.env. This project uses dotenv for managing and accessing environment-specific variables in the application's configuration, such as database credentials and secret keys.
+
+* express: A fast, unopinionated, minimalist web framework for Node.js. It is used as the backbone of the application, providing robust routing and the ability to handle HTTP requests and responses with ease.
+
+* express-session: Simple session middleware for Express. This project uses it to create session cookies for tracking user sessions, a crucial part of the authentication flow.
+
+* jsonwebtoken: An implementation of JSON Web Tokens. This module is used in the project to create and verify tokens, which are used for securing routes and verifying that the request is made by an authenticated user.
+
+* MySQL: A Node.js driver for MySQL. It is used to connect to your MySQL database from your Node.js application and execute queries.
+
+* node-cron:A task scheduler in pure JavaScript for Node.js based on cron syntax. In this application, node-cron is used to schedule routine tasks (such as sending out email notifications) at specified times.
+
+* nodemailer: A module for Node.js applications to allow easy email sending. The application uses nodemailer to automate sending emails for account verification, password resets, or any other email-based interactions.
+
+* nodemon: A utility that will monitor for any changes in your source and automatically restart your server. It's used during development to avoid manually restarting the Node.js server after each change.
+
+* passport: An authentication middleware for Node.js. Extremely flexible and modular, passport can be unobtrusively dropped into any Express-based web application. It is used for handling user authentication in this application.
+
+* passport-local: A Passport strategy for authenticating with a username and password. This module allows you to set up local authentication within the application.
+
+* sequelize: A promise-based Node.js ORM for Postgres, MySQL, MariaDB, SQLite, and Microsoft SQL Server. It supports transactions, relations, eager and lazy loading, read replication and more. This project uses Sequelize to handle all database operations in an abstracted way, allowing for easier maintenance and scaling.
 
 
  
