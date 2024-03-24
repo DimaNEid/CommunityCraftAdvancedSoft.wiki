@@ -95,7 +95,7 @@ Check out the main branch for the latest stable version.
 * **Comments and Documentation**: Comment your code where necessary, explaining the 'why' behind complex logic. Update the README and other documentation as needed.
 
 
-## Authentication and Authorization
+### Authentication and Authorization
 Given the critical role of security, create a dedicated section for Authentication and Authorization. This should include:
 
 * Token-based Authentication: Document how tokens are generated, how they should be used in API requests, and any libraries or frameworks used (e.g., JWT, Passport).
