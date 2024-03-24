@@ -32,12 +32,12 @@ Before you begin, ensure you have the following installed:
 ## Overview
 The application follows a modular structure, with different functionalities encapsulated in specific directories and files:
 
-* controllers: Contains logic for handling requests.
-* database: Where the database configuration and models are defined.
-* middlewares: Code that runs between receiving the request and handling it in the controller.
-* routes: Defines the application's routes and their corresponding handlers.
-* schedulers: Contains scheduled jobs that run at predefined times.
-* config: Contains static declarations for parameters.
+* **controllers**: Contains logic for handling requests.
+* ** database**: Where the database configuration and models are defined.
+* **middlewares**: Code that runs between receiving the request and handling it in the controller.
+* **routes**: Defines the application's routes and their corresponding handlers.
+* **schedulers**: Contains scheduled jobs that run at predefined times.
+* **config**: Contains static declarations for parameters.
 
 ## Dependencies
 * _**bcrypt**_: A library to help you hash passwords. In this project, bcrypt is used for securely storing user passwords. Before saving a user's password to the database, it is hashed, making it secure even if the database is compromised.
@@ -80,7 +80,7 @@ The .env file contains environment-specific variables needed for the application
 * **start**: Uses nodemon to run app.js for development, automatically restarting the server upon file changes.
 * **test**: APIs, methods, req, res, and all other functionalities were tested using POSTAMN.
 
-**## Contributing** > 
+## **Contributing** > 
 Thank you for your interest in contributing to CommunityCraftAdvancedSoft! To maintain the quality and consistency of our codebase, please follow these guidelines.
 
 ### Setup
@@ -98,12 +98,12 @@ Check out the main branch for the latest stable version.
 ### Authentication and Authorization
 Given the critical role of security, create a dedicated section for Authentication and Authorization. This should include:
 
-* Token-based Authentication: Document how tokens are generated, how they should be used in API requests, and any libraries or frameworks used (e.g., JWT, Passport).
-* Authorization: Explain how the system determines what authenticated users are allowed to do, any roles or permissions setup, and how these are enforced in your application.
+* **Token-based Authentication**: Document how tokens are generated, how they should be used in API requests, and any libraries or frameworks used (e.g., JWT, Passport).
+* **Authorization**: Explain how the system determines what authenticated users are allowed to do, any roles or permissions setup, and how these are enforced in your application.
 
 ***
 
-**## License**
+## **License**
 Licensed under ISC: Permission to use, copy, modify, and distribute in any medium without fee. The project is provided "as is" without warranty. Copyright notice and license must be included in all copies.
 
 
