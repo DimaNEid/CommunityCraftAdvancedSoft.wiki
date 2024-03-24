@@ -1,7 +1,7 @@
 # Middleware Documentation 
 
 
-**## Token Verification Middleware>** 
+## **Token Verification Middleware>**
 
 `verifyToken.js` middleware is responsible for verifying the JSON Web Tokens (JWT) attached to the incoming requests. It ensures that the request is authenticated.
 
@@ -24,7 +24,7 @@
 
 ***
 
-**## User Session Check Middleware> **
+## **User Session Check Middleware>**
 
 `checkLoggedIn.js`middleware checks whether the user has been authenticated and a user session exists.
 
