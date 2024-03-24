@@ -80,6 +80,7 @@ The .env file contains environment-specific variables needed for the application
 * **start**: Uses nodemon to run app.js for development, automatically restarting the server upon file changes.
 * **test**: APIs, methods, req, res, and all other functionalities were tested using POSTAMN.
 
+`Contributing`
  
  
 
