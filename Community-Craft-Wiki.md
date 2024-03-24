@@ -80,8 +80,21 @@ The .env file contains environment-specific variables needed for the application
 * **start**: Uses nodemon to run app.js for development, automatically restarting the server upon file changes.
 * **test**: APIs, methods, req, res, and all other functionalities were tested using POSTAMN.
 
-`Contributing`
- 
+**## Contributing** > 
+Thank you for your interest in contributing to CommunityCraftAdvancedSoft! To maintain the quality and consistency of our codebase, please follow these guidelines.
+
+### Setup
+Start by forking the repository and cloning your fork.
+Check out the main branch for the latest stable version.
+
+### Coding Standards
+* **Layered Architecture**: Ensure that your contributions respect the layered architecture of the application, keeping a clear separation between models, views, and controllers.
+* **RESTful APIs**: When writing controllers for our REST API, ensure that endpoints are stateless and resources are properly named.
+* **Code Formatting**: Use consistent formatting in line with the existing code, including indentation, spacing, and bracket placement.
+* **Naming Conventions**: Use clear and descriptive names for functions, variables, classes, and other elements.
+* ** Comments and Documentation**: Comment your code where necessary, explaining the 'why' behind complex logic. Update the README and other documentation as needed.
+
+
  
 
 
