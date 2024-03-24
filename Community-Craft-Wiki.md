@@ -37,6 +37,7 @@ The application follows a modular structure, with different functionalities enca
 * middlewares: Code that runs between receiving the request and handling it in the controller.
 * routes: Defines the application's routes and their corresponding handlers.
 * schedulers: Contains scheduled jobs that run at predefined times.
+* config: Contains static declarations for parameters.
 
 ## Dependencies
 * _**bcrypt**_: A library to help you hash passwords. In this project, bcrypt is used for securely storing user passwords. Before saving a user's password to the database, it is hashed, making it secure even if the database is compromised.
@@ -69,6 +70,15 @@ The application follows a modular structure, with different functionalities enca
 
 * _**sequelize**_: A promise-based Node.js ORM for Postgres, MySQL, MariaDB, SQLite, and Microsoft SQL Server. It supports transactions, relations, eager and lazy loading, read replication and more. This project uses Sequelize to handle all database operations in an abstracted way, allowing for easier maintenance and scaling.
 
+
+## Environment Variables
+The .env file contains environment-specific variables needed for the application to run properly. This includes database credentials, secret keys for JWT, mail server configurations, etc.
+
+
+## Running the Application
+### Scripts
+* **start**: Uses nodemon to run app.js for development, automatically restarting the server upon file changes.
+* **test**: APIs, methods, req, res, and all other functionalities were tested using POSTAMN.
 
  
  
