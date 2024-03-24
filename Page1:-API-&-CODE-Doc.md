@@ -87,3 +87,105 @@
 **Notes**:
 1. Ensure that the email service, user, and password are correctly set in the configuration file.
 2. Handle the promise returned by sendEmail to catch any errors during the email sending process.
+
+
+***
+
+# Resource Routes and Controllers
+
+## Routes Overview
+
+The resource management routes are designed to handle CRUD operations on material resources within the database. These routes are protected by both `verifyToken` and `checkLoggedIn` middleware to ensure that only authenticated and authorized users can access them.
+
+### User Operations
+
+- **Show All Resources**:  
+  `GET /show` - Retrieves all resources available to the user.
+
+- **Search for Resource by Name**:  
+  `GET /search` - Searches for a resource based on the material name.
+
+### Admin Operations
+
+- **Create a New Resource**:  
+  `POST /EnterResource` - Allows an admin to enter a new resource into the system.
+
+- **Get Resource by ID**:  
+  `GET /:ResourceID` - Retrieves a specific resource by its ID.
+
+- **Update Resource**:  
+  `PUT /` - Updates an existing resource's details.
+
+- **Delete Resource**:  
+  `DELETE /:id` - Removes a resource from the system by its ID.
+
+- **Get All Resources**:  
+  `GET /` - Admin endpoint to retrieve all resources.
+
+## Controller Functions
+
+### `createRes(req, res)`
+Creates a new resource entry in the database.
+
+#### Parameters
+- `MaterialID`: Unique identifier for the material.
+- `MaterialName`: Name of the material.
+- `Price`: Cost of the material.
+- `Quantity`: Available stock quantity.
+- `Available`: Availability status of the material.
+
+#### Behavior
+Checks if the `MaterialID` already exists in the database to prevent duplicates. If it is unique, the new resource is inserted.
+
+### `getRes(req, res)`
+Fetches a resource's details from the database based on the given `ResourceID`.
+
+#### URL Parameters
+- `ResourceID`: The ID of the resource to retrieve.
+
+#### Behavior
+Returns the resource details if found, otherwise returns a 404 error.
+
+### `updateRes(req, res)`
+Updates the details of an existing resource.
+
+#### Body Parameters
+- `resourceId`: ID of the resource to update.
+- `MaterialName`: New name of the material.
+- `Price`: Updated price.
+- `Quantity`: Updated quantity.
+- `Available`: Updated availability status.
+
+#### Behavior
+Checks if the resource exists before attempting an update. If it exists, the resource details are updated.
+
+### `deleteRes(req, res)`
+Deletes a resource entry based on the given ID.
+
+#### URL Parameters
+- `id`: The ID of the resource to delete.
+
+#### Behavior
+Performs a check to ensure the resource exists before deletion. If it exists, the resource is deleted from the database.
+
+### `getAllRes(req, res)`
+Retrieves all resources from the database.
+
+#### Behavior
+Returns all resources if available, otherwise returns a 404 error if no resources are found.
+
+### `showRes(req, res)`
+Similar to `getAllRes`, but intended for user access. It lists all available resources.
+
+### `searchMaterialByName(req, res)`
+Searches for materials by name using a given query parameter.
+
+#### Query Parameters
+- `name`: The name of the material to search for.
+
+#### Behavior
+Performs a case-insensitive search in the database for materials matching the provided name.
+
+## Notes
+
+Ensure all routes are correctly mounted in the main application file, and the database connection is properly configured. Error handling is implemented in all controller functions to return appropriate HTTP status codes and messages upon failures.
