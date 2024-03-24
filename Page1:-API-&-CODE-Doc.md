@@ -189,3 +189,25 @@ Performs a case-insensitive search in the database for materials matching the pr
 ## Notes
 
 Ensure all routes are correctly mounted in the main application file, and the database connection is properly configured. Error handling is implemented in all controller functions to return appropriate HTTP status codes and messages upon failures.
+
+
+##Test:
+Postman Link: 
+## Postman Collection Example
+
+Here is an example of one of our API requests from the Postman collection:
+
+```json
+{
+  "name": "Get Resource",
+  "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+      "raw": "{{url}}/resource/:id",
+      "host": ["{{url}}"],
+      "path": ["resource", ":id"]
+    }
+  },
+  "response": []
+}
