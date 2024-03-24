@@ -69,14 +69,14 @@
 
 `emailNotificationService.js` service provides functionality to send emails, typically used for notifications such as due date reminders or confirmations. 
 
-**### Description:**
+**### Usage:**
 * The email notification service performs these actions:
 
 1. Configures a transport mechanism with nodemailer using credentials from the environment/config file.
 2. Defines the sendEmail function that takes recipient details and email content to send emails.
 3. Uses a promise to handle the asynchronous operation of sending an email.
 
-### **Usage:**
+**### Usage:**
 * Call sendEmail with the recipient's email, subject, and text content:
 `const sendEmail = require('schedulers/emailNotificationService');`
 `sendEmail('user@example.com', 'Subject', 'Hello, this is a test email.').then(() => {
