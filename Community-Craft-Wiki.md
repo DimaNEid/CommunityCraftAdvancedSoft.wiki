@@ -39,17 +39,17 @@ The application follows a modular structure, with different functionalities enca
 * schedulers: Contains scheduled jobs that run at predefined times.
 
 ## Dependencies
-* bcrypt: A library to help you hash passwords. In this project, bcrypt is used for securely storing user passwords. Before saving a user's password to the database, it is hashed, making it secure even if the database is compromised.
+* _**bcrypt**_: A library to help you hash passwords. In this project, bcrypt is used for securely storing user passwords. Before saving a user's password to the database, it is hashed, making it secure even if the database is compromised.
 
-* body-parser:Middleware that parses incoming request bodies before your handlers, available under the req.body property. It is particularly pivotal in this application for parsing JSON payloads and URL-encoded data.
+* _**body-parser**_:Middleware that parses incoming request bodies before your handlers, available under the req.body property. It is particularly pivotal in this application for parsing JSON payloads and URL-encoded data.
 
-* connect-session-sequelize: A SQL session store using Sequelize. It is used to store session data in your Sequelize database, ensuring that session information is persistent across server restarts and distributed deployment.
+* _**connect-session-sequelize**_: A SQL session store using Sequelize. It is used to store session data in your Sequelize database, ensuring that session information is persistent across server restarts and distributed deployment.
 
-* cors: Package for providing a Connect/Express middleware that can be used to enable Cross-Origin Resource Sharing (CORS) with various options. It allows you to specify which domains can access your API for cross-origin requests, enhancing security while allowing API consumption from authorized origins.
+* _**cors**_: Package for providing a Connect/Express middleware that can be used to enable Cross-Origin Resource Sharing (CORS) with various options. It allows you to specify which domains can access your API for cross-origin requests, enhancing security while allowing API consumption from authorized origins.
 
-* dotenv: A zero-dependency module that loads environment variables from a .env file into process.env. This project uses dotenv for managing and accessing environment-specific variables in the application's configuration, such as database credentials and secret keys.
+* _**dotenv**_: A zero-dependency module that loads environment variables from a .env file into process.env. This project uses dotenv for managing and accessing environment-specific variables in the application's configuration, such as database credentials and secret keys.
 
-* express: A fast, unopinionated, minimalist web framework for Node.js. It is used as the backbone of the application, providing robust routing and the ability to handle HTTP requests and responses with ease.
+* _**express**_: A fast, unopinionated, minimalist web framework for Node.js. It is used as the backbone of the application, providing robust routing and the ability to handle HTTP requests and responses with ease.
 
 * express-session: Simple session middleware for Express. This project uses it to create session cookies for tracking user sessions, a crucial part of the authentication flow.
 
