@@ -104,7 +104,7 @@ Given the critical role of security, create a dedicated section for Authenticati
 ***
 
 ## **License**
-Licensed under ISC: Permission to use, copy, modify, and distribute in any medium without fee. The project is provided "as is" without warranty. Copyright notice and license must be included in all copies.
+**Licensed under ISC**: Permission to use, copy, modify, and distribute in any medium without fee. The project is provided "as is" without warranty. Copyright notice and license must be included in all copies.
 
 
 
