@@ -286,3 +286,46 @@ For detailed request formats, example responses, and further documentation, refe
 ## Test:
 For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35Bbjbm). For test code in addition to APIs, see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
 
+
+***
+
+## Retrieve Resource
+
+**Endpoint:** `POST /return`
+
+**Authorization:** JWT required.
+
+**Description:** This endpoint allows admins to process the return of a borrowed item.
+
+### Request Body
+
+- `borrow_id`: Integer (required) - The ID of the borrow to process return.
+
+### Responses
+- **Success**: `200 OK` - Item successfully returned and inventory updated.
+- **Error**: `400 Bad Request` - Process can't be done, borrow is not expired or item already returned.
+- **Error**: `404 Not Found` - Borrow ID does not exist.
+- **Error**: `500 Internal Server Error` - Error during transaction or updating records.
+
+## Delete Borrow Record
+
+**Endpoint:** `DELETE /borrow`
+
+**Authorization:** JWT required.
+
+**Description:** Allows admins to delete a borrow record that is expired and returned.
+
+### Request Body
+
+- `borrow_id`: Integer (required) - The ID of the borrow record to delete.
+
+### Responses
+- **Success**: `200 OK` - Borrow record successfully deleted.
+- **Error**: `400 Bad Request` - Cannot delete borrow record. It must be expired and returned.
+- **Error**: `404 Not Found` - Borrow ID does not exist.
+- **Error**: `500 Internal Server Error` - Error during transaction or deleting record.
+
+---
+
+## Test:
+For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation](https://documenter.getpostman.com/view/32899036/2sA35Bc4Yi). For test code in addition to APIs, see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
