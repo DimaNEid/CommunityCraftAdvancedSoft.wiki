@@ -28,7 +28,7 @@ Before you begin, ensure you have the following installed:
 
 ***
 
-## **Application Structure** > 
+# ## **Application Structure** > 
 ## Overview
 The application follows a modular structure, with different functionalities encapsulated in specific directories and files:
 
