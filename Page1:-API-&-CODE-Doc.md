@@ -8,7 +8,8 @@ This middleware is responsible for verifying the JSON Web Tokens (JWT) attached 
 
 
 ### Usage:
-Include verifyToken in your route definition to protect endpoints:> 
+Include verifyToken in your route definition to protect endpoints:
+ 
 `const verifyToken = require('path_to_middleware/verifyToken');
 app.get('/protected-route', verifyToken, (req, res) => {
 });`
