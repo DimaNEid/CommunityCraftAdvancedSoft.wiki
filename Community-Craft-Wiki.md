@@ -4,6 +4,7 @@
 
 
 ## **Introduction**
+Welcome to the documentation wiki for CommunityCraftAdvancedSoft! This is a comprehensive guide for developers looking to understand and work with this Node.js application.
 
 
 
