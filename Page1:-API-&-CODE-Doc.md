@@ -2,12 +2,12 @@
 
 
 ## **Token Verification Middleware**
-> `verifyToken.js`
+`verifyToken.js`
 
 This middleware is responsible for verifying the JSON Web Tokens (JWT) attached to the incoming requests. It ensures that the request is authenticated.
 
 
-**### Usage:**
+### **Usage:**
 * Include verifyToken in your route definition to protect endpoints:
  
 `const verifyToken = require('..middleware/verifyToken');`
@@ -29,18 +29,25 @@ The verifyToken middleware performs the following checks:
 
 ## User Session Check Middleware
 
-> `checkLoggedIn.js`
+`checkLoggedIn.js`
 
 This middleware checks whether the user has been authenticated and a user session exists.
 
 
 ### **Usage:**
->`checkLoggedIn.js` 
+`checkLoggedIn.js` 
 
-* This middleware checks whether the user has been authenticated and a user session exists.
+* Include checkLoggedIn in your route definition to verify user session:
+
+`const checkLoggedIn = require('..middleware/checkLoggedIn');`
+`app.post('/user-action', checkLoggedIn, (req, res) => { });`
 
 
-
+### **Description:**
+* The `checkLoggedIn` middleware performs the following:
+1. Checks for the presence of `req.user`, which should be set by previous authentication middleware.
+2. If req.user is not set, it responds with HTTP 401, prompting the user to log in.
+3. If the check passes, it proceeds to the next middleware.
 
 
 
