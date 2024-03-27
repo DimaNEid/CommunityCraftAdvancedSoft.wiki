@@ -109,7 +109,6 @@ The resource management routes are designed to handle CRUD operations on materia
 
 - **Create a New Resource**:  
   `POST /EnterResource` - Allows an admin to enter a new resource into the system. The admin is only allowed to do that.
-The `createRes` controller function first ensures that the MaterialID does not already exist in the database to avoid duplicate entries. After validation, it inserts the new material details into the `material` table. It includes comprehensive error checking and returns meaningful status messages for success and failure cases, ensuring that the admin receives clear feedback about the operation's outcome.
 
 - **Get Resource by ID**:  
   `GET /:ResourceID` - Retrieves a specific resource by its ID, and it's recorded details.
@@ -129,6 +128,7 @@ When an admin needs to remove a resource from the system, the `deleteRes` functi
 
 ### `createRes(req, res)`
 Creates a new resource entry in the database.
+The `createRes` controller function first ensures that the MaterialID does not already exist in the database to avoid duplicate entries. After validation, it inserts the new material details into the `material` table. It includes comprehensive error checking and returns meaningful status messages for success and failure cases, ensuring that the admin receives clear feedback about the operation's outcome.
 
 #### Parameters
 - `MaterialID`: Unique identifier for the material.
