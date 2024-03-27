@@ -108,16 +108,19 @@ The resource management routes are designed to handle CRUD operations on materia
 ### Admin Operations
 
 - **Create a New Resource**:  
-  `POST /EnterResource` - Allows an admin to enter a new resource into the system.
+  `POST /EnterResource` - Allows an admin to enter a new resource into the system. The admin is only allowed to do that.
+The `createRes` controller function first ensures that the MaterialID does not already exist in the database to avoid duplicate entries. After validation, it inserts the new material details into the `material` table. It includes comprehensive error checking and returns meaningful status messages for success and failure cases, ensuring that the admin receives clear feedback about the operation's outcome.
 
 - **Get Resource by ID**:  
-  `GET /:ResourceID` - Retrieves a specific resource by its ID.
+  `GET /:ResourceID` - Retrieves a specific resource by its ID, and it's recorded details.
 
 - **Update Resource**:  
   `PUT /` - Updates an existing resource's details.
+If the resource exists, it performs an update operation with the new data provided in the request. It is designed to handle partial updates as well, where only certain fields may be provided for update.
 
 - **Delete Resource**:  
   `DELETE /:id` - Removes a resource from the system by its ID.
+When an admin needs to remove a resource from the system, the `deleteRes` function carries out this task. It confirms the presence of the resource by the provided `MaterialID`. Upon successful validation, it deletes the resource from the database. It manages dependencies carefully—if the resource is part of any active borrows or bookings, it either prevents deletion or handles the necessary clean-up.
 
 - **Get All Resources**:  
   `GET /` - Admin endpoint to retrieve all resources.
@@ -215,6 +218,7 @@ The Booking Management API facilitates users to book resources like materials, m
   **Authorization**: JWT required.
 
   **Description**: This endpoint allows a user to book a resource by specifying the material ID.
+ allows a user to initiate a booking for a material. The `bookRes` function validates the provided material ID, checks against the inventory for availability, and, if available, creates a booking record while decrementing the available inventory. It handles edge cases, such as booking non-existent or unavailable materials, by providing meaningful feedback to the user.
 
   **Body Parameters**:
 
@@ -234,6 +238,7 @@ The Booking Management API facilitates users to book resources like materials, m
 **Authorization:** JWT required.
 
 **Description:** This endpoint allows a user to delete their booking by providing the booking ID.
+`deleteBooking` function validates the ownership of the booking ID passed through the URL. It ensures that the user requesting the cancellation is the one who made the booking. If the criteria are met, the booking is canceled, and the material is made available again.
 
 **URL Parameters:**
 - `bookID`: Integer (required) - The unique identifier for the booking.
@@ -250,6 +255,7 @@ The Booking Management API facilitates users to book resources like materials, m
 **Authorization:** JWT required.
 
 **Description:** Retrieve all bookings made by the user.
+The `showAllBookings` function retrieves all bookings from the database. It is typically protected to ensure only authorized users such as admins can view all bookings. It formats the results into a user-friendly structure, potentially paginating the results for better manageability.
 
 ### Responses
 - **Success**: `200 OK` - Returns an array of all booking records.
@@ -272,6 +278,7 @@ For detailed request formats, example responses, and further documentation, refe
 **Authorization:** JWT required.
 
 **Description:** This endpoint allows a user to create a borrow record for a material.
+ The `createBorrow` function within the controller first validates the user’s request to ensure that a `MaterialID` is present and correct. It then initiates a database transaction to maintain data consistency throughout the borrowing process. It checks the material's availability and price. If the material is available, it calculates the borrowing cost, updates the material's quantity, and creates a borrow record. The function carefully manages the transaction, ensuring that either all database operations succeed, or the transaction is rolled back without side effects.
 
 **Body Parameters:**
 - `MaterialID`: Integer (required) - The ID of the material to borrow.
@@ -296,6 +303,7 @@ For detailed request formats, example responses, and further documentation, refe
 **Authorization:** JWT required.
 
 **Description:** This endpoint allows admins to process the return of a borrowed item.
+The `retBorrow` function validates the borrow_id and checks whether the borrowed item is due for return. The function executes a series of database operations that not only update the `Borrow` record but also adjust the inventory accordingly. It ensures that all operations are atomic and either all succeed or none, maintaining data integrity.
 
 ### Request Body
 
