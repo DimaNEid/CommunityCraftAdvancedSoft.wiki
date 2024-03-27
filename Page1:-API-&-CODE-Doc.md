@@ -115,11 +115,9 @@ The resource management routes are designed to handle CRUD operations on materia
 
 - **Update Resource**:  
   `PUT /` - Updates an existing resource's details.
-If the resource exists, it performs an update operation with the new data provided in the request. It is designed to handle partial updates as well, where only certain fields may be provided for update.
 
 - **Delete Resource**:  
   `DELETE /:id` - Removes a resource from the system by its ID.
-When an admin needs to remove a resource from the system, the `deleteRes` function carries out this task. It confirms the presence of the resource by the provided `MaterialID`. Upon successful validation, it deletes the resource from the database. It manages dependencies carefully—if the resource is part of any active borrows or bookings, it either prevents deletion or handles the necessary clean-up.
 
 - **Get All Resources**:  
   `GET /` - Admin endpoint to retrieve all resources.
@@ -128,7 +126,6 @@ When an admin needs to remove a resource from the system, the `deleteRes` functi
 
 ### `createRes(req, res)`
 Creates a new resource entry in the database.
-The `createRes` controller function first ensures that the MaterialID does not already exist in the database to avoid duplicate entries. After validation, it inserts the new material details into the `material` table. It includes comprehensive error checking and returns meaningful status messages for success and failure cases, ensuring that the admin receives clear feedback about the operation's outcome.
 
 #### Parameters
 - `MaterialID`: Unique identifier for the material.
@@ -138,7 +135,7 @@ The `createRes` controller function first ensures that the MaterialID does not a
 - `Available`: Availability status of the material.
 
 #### Behavior
-Checks if the `MaterialID` already exists in the database to prevent duplicates. If it is unique, the new resource is inserted.
+Checks if the `MaterialID` already exists in the database to prevent duplicates. If it is unique, the new resource is inserted. Moreover, it includes comprehensive error checking and returns meaningful status messages for success and failure cases, ensuring that the admin receives clear feedback about the operation's outcome.
 
 ### `getRes(req, res)`
 Fetches a resource's details from the database based on the given `ResourceID`.
@@ -150,7 +147,7 @@ Fetches a resource's details from the database based on the given `ResourceID`.
 Returns the resource details if found, otherwise returns a 404 error.
 
 ### `updateRes(req, res)`
-Updates the details of an existing resource.
+Updates the details of a resource.
 
 #### Body Parameters
 - `resourceId`: ID of the resource to update.
@@ -160,16 +157,17 @@ Updates the details of an existing resource.
 - `Available`: Updated availability status.
 
 #### Behavior
-Checks if the resource exists before attempting an update. If it exists, the resource details are updated.
+Checks if the resource exists before attempting an update. If it exists, the resource details are updated. It is designed to handle partial updates as well, where only certain fields may be provided for update.
+
 
 ### `deleteRes(req, res)`
-Deletes a resource entry based on the given ID.
+This process is done by the admin, the controller deletes a resource entry based on the given ID. 
 
 #### URL Parameters
 - `id`: The ID of the resource to delete.
 
 #### Behavior
-Performs a check to ensure the resource exists before deletion. If it exists, the resource is deleted from the database.
+Performs a check to ensure the resource exists before deletion. If it exists, the resource is deleted from the database. It manages dependencies carefully—if the resource is part of any active borrows or bookings, it either prevents deletion or handles the necessary clean-up.
 
 ### `getAllRes(req, res)`
 Retrieves all resources from the database.
