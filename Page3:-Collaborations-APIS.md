@@ -133,43 +133,49 @@ Creates a new Collaboration entry in the database.
 * `users_ids`: The ids for users in this collaboration.
 
 #### Behavior
-
+It create a new collaboration of the time and status in collaborations table then retrieve the new collaboration_id to create collaborations_users entries for the users_ids to link the collaboration to multiple users.
 
 ### ` getLoggedInUserCollaborations(req, res)`
 Get All Collaborations for the logged in user
--No Parameters
+
+#### Parameters
+* `collaboration_id`: Unique identifier for the collaboration.
+
 #### Behavior
+It gets the logged in user id to fetch all collaborations_users entries for that user id, then retrieve all the collaborations that this user is part of.
 
 
 ### ` getLoggedInUserCollaborationById(req, res)`
 Returns the attributes for this collaboration by collaboration_id
 
 #### URL Parameters
-* `users_ids`: The ID of the user to retrieve.
+* `collaboration_id`: Unique identifier for the collaboration.
 
 #### Behavior
+It gets the logged in user id to fetch the collaboration_user entry for that user id and collaboration id, then it checks if the user is part of that collaboration to retrieve the collaboration data
+
 
 ### ` updateLoggedInUserCollaborationById`
  Update the sent attributes  
 
 #### URL Parameters
-* `users_ids`: The ID of the user to update.
+* `collaboration_id`: Unique identifier for the collaboration.
 
 #### Body Parameters
 * `time`: Time of start OR end collaboration.
 * `status`: Status is START OR END OR in progress.
 
 #### Behavior
+It gets the logged in user id to fetch the collaboration_user entry for that user id and collaboration id, then it checks if the user is part of that collaboration to partially update the collaboration data respect to the body params
 
 ### ` withdrawFromCollaboration(req, res) `
 Removes the logged in user from Collaboration by its ID and if its the last user delete Collaboration .
 
 #### URL Parameters
-* `users_ids`: The ID of the user to withdraw From Collaboration.
+* `collaboration_id`: Unique identifier for the collaboration.
 
 #### Behavior
-
-
+It gets the logged in user id to checks if the user is part of that collaboration then delete the collaboration_user entry for that user id and collaboration id, then it checks if its the last user collaboration to delete the collaboration entry itself
 ## Notes
 
 Ensure all Collaborations are correctly mounted in the main application file, and the database connection is properly configured. Error handling is implemented in all controller functions to return appropriate HTTP status codes and messages upon failures.
