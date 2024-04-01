@@ -122,7 +122,7 @@ Removes the logged in user from Collaboration by its ID and if its the last user
 
 ## Controller Functions
 ***
-`### createCollaboration(req, res)`
+### ` createCollaboration(req, res)`
 Creates a new Collaboration entry in the database.
 
 #### Parameters
@@ -135,13 +135,13 @@ Creates a new Collaboration entry in the database.
 #### Behavior
 
 
-`### getLoggedInUserCollaborations(req, res)`
+### ` getLoggedInUserCollaborations(req, res)`
 Get All Collaborations for the logged in user
 -No Parameters
 #### Behavior
 
 
-`### getLoggedInUserCollaborationById(req, res)`
+### ` getLoggedInUserCollaborationById(req, res)`
 Returns the attributes for this collaboration by collaboration_id
 
 #### URL Parameters
@@ -149,7 +149,7 @@ Returns the attributes for this collaboration by collaboration_id
 
 #### Behavior
 
-`### updateLoggedInUserCollaborationById`
+### ` updateLoggedInUserCollaborationById`
  Update the sent attributes  
 
 #### URL Parameters
@@ -161,7 +161,7 @@ Returns the attributes for this collaboration by collaboration_id
 
 #### Behavior
 
-`### withdrawFromCollaboration(req, res) `
+### ` withdrawFromCollaboration(req, res) `
 Removes the logged in user from Collaboration by its ID and if its the last user delete Collaboration .
 
 #### URL Parameters
@@ -178,7 +178,7 @@ Ensure all Collaborations are correctly mounted in the main application file, an
 ## Test:
 ***
 
-
+[Test](https://bold-water-398647.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33788326-00245129-7d3e-4ae8-882c-0f64cde1d716)
 
 
 
