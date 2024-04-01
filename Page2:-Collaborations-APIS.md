@@ -177,10 +177,7 @@ Ensure all Collaborations are correctly mounted in the main application file, an
 ***
 ## Test:
 ***
-
-[Test](https://bold-water-398647.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33788326-00245129-7d3e-4ae8-882c-0f64cde1d716)
-
-
+[Postman Published API Documentation Link for Collaborations:](https://bold-water-398647.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33788326-00245129-7d3e-4ae8-882c-0f64cde1d716)
 
 
 
