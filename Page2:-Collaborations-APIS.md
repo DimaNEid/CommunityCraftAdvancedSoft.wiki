@@ -3,7 +3,7 @@
 ## Overview
 ***
 
-The collaborations management routes are designed to handle CRUD operations on collaborations within the database. These routes are protected by both > _verifyToken_ and > _checkLoggedIn _middleware to ensure that only authenticated and authorized users can access them.
+The collaborations management routes are designed to handle CRUD operations on collaborations within the database. These routes are protected by both `verifyToken` and `checkLoggedIn` middleware to ensure that only authenticated and authorized users can access them.
 ***
 
 
@@ -122,4 +122,65 @@ Removes the logged in user from Collaboration by its ID and if its the last user
 
 ## Controller Functions
 ***
+`### createCollaboration(req, res)`
+Creates a new Collaboration entry in the database.
+
+#### Parameters
+* `collaboration_id`: Unique identifier for the collaboration.
+* `user_id`: Unique identifier for the collaborations_users.
+* `status`: Status is START OR END OR in progress.
+* `time`: Time of start OR end collaboration.
+* `users_ids`: The ids for users in this collaboration.
+
+#### Behavior
+
+
+`### getLoggedInUserCollaborations(req, res)`
+Get All Collaborations for the logged in user
+-No Parameters
+#### Behavior
+
+
+`### getLoggedInUserCollaborationById(req, res)`
+Returns the attributes for this collaboration by collaboration_id
+
+#### URL Parameters
+* `users_ids`: The ID of the user to retrieve.
+
+#### Behavior
+
+`### updateLoggedInUserCollaborationById`
+ Update the sent attributes  
+
+#### URL Parameters
+* `users_ids`: The ID of the user to update.
+
+#### Body Parameters
+* `time`: Time of start OR end collaboration.
+* `status`: Status is START OR END OR in progress.
+
+#### Behavior
+
+`### withdrawFromCollaboration(req, res) `
+Removes the logged in user from Collaboration by its ID and if its the last user delete Collaboration .
+
+#### URL Parameters
+* `users_ids`: The ID of the user to withdraw From Collaboration.
+
+#### Behavior
+
+
+## Notes
+***
+Ensure all Collaborations are correctly mounted in the main application file, and the database connection is properly configured. Error handling is implemented in all controller functions to return appropriate HTTP status codes and messages upon failures.
+
+***
+## Test:
+***
+
+
+
+
+
+
 
