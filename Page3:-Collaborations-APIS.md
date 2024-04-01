@@ -1,7 +1,7 @@
 # Collaboration Documentation
 ***
 ## Overview
-***
+
 
 The collaborations management routes are designed to handle CRUD operations on collaborations within the database. These routes are protected by both `verifyToken` and `checkLoggedIn` middleware to ensure that only authenticated and authorized users can access them.
 ***
@@ -121,7 +121,7 @@ Removes the logged in user from Collaboration by its ID and if its the last user
 
 
 ## Controller Functions
-***
+
 ### ` createCollaboration(req, res)`
 Creates a new Collaboration entry in the database.
 
