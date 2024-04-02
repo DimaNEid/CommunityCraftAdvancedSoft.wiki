@@ -78,6 +78,8 @@ This function retrieves projects by their difficulty from the database. It takes
 This function retrieves projects by a specified category from the database. It takes a request object `req` that contains the category and value in `req.params`, and a response object `res`.
 [Filter Projects based on the included skills](https://go.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33734127-255e14c2-317f-48d6-98ad-8971b2e433b5?entity=request-b5f68cd2-25ab-4b6a-843c-b5a29d0a5cbf)
 
+
+
 ## Implementation Details
 
 The project feature is implemented using Node.js for the backend server and MySQL database for data storage. The backend server handles HTTP requests and responses using Express.js framework, while the database interactions are managed using the `mysql` package.
@@ -107,7 +109,7 @@ The project feature enhances our application by providing users with the ability
 
 
 
-
+# new url
 ## Postman Testing
 
 https://bold-water-398647.postman.co/workspace/Communication-Craft-Workspace%F0%9F%91%8B~4030a105-54e3-4e0f-8e55-157609496ca7/collection/33734127-255e14c2-317f-48d6-98ad-8971b2e433b5?action=share&creator=33734127
