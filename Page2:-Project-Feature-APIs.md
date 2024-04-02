@@ -17,7 +17,7 @@ This document provides a detailed description of the `project-controller.js` fil
 
 ## Functions
 
-### 1. createProject(req, res)
+1. createProject(req, res)
 
 This function creates a new project in the database. It takes a request object `req` that contains the project details in `req.body`, and a response object `res`.
 
@@ -31,12 +31,44 @@ This function creates a new project in the database. It takes a request object `
 
 [GET all Projects](https://bold-water-398647.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/request/33734127-d97d4744-36bf-4ef9-ac27-330c6d86423a?ctx=documentation)
 
+***
+
 
 3. **View Project Details**: Users can view detailed information about a specific project by selecting it from the list.
 
+[GET project based on ID](https://go.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33734127-255e14c2-317f-48d6-98ad-8971b2e433b5?entity=request-af5233d9-9fd8-4be0-8c72-a3d8fa14e419)
+
+### getProjectByIdNew(req, res)
+
+This function retrieves a project by its ID from the database. It takes a request object `req` that contains the project ID in `req.params.id`, and a response object `res`.
+
+
+***
+
 4. **Update Project**: Users with appropriate permissions can update existing projects by modifying their attributes.
+[Update project info](https://go.postman.co/workspace/Communication-Craft-Workspace%25F0%259F%2591%258B~4030a105-54e3-4e0f-8e55-157609496ca7/documentation/33734127-255e14c2-317f-48d6-98ad-8971b2e433b5?entity=request-c309d2ae-ae46-4e58-bf69-19313e8d404e)
+
+### updateProject(req, res)
+
+This function updates a project in the database. It takes a request object `req` that contains the project ID in `req.params.id` and the new project details in `req.body`, and a response object `res`.
+
+
+***
 
 5. **Delete Project**: Users with appropriate permissions can delete projects from the application.
+
+
+### deleteProjectnew(req, res)
+
+This function deletes a project from the database. It takes a request object `req` that contains the project ID in `req.params.id`, and a response object `res`.
+
+### getProjectsByDifficulty(req, res)
+
+This function retrieves projects by their difficulty from the database. It takes a request object `req` that contains the difficulty in `req.params.difficulty`, and a response object `res`.
+
+### getProjectsByCategory(req, res)
+
+This function retrieves projects by a specified category from the database. It takes a request object `req` that contains the category and value in `req.params`, and a response object `res`.
 
 6. **Filter Projects**: Users can filter projects based on difficulty level and other categories such as skills, materials, and group size.
 
@@ -69,46 +101,6 @@ The project feature enhances our application by providing users with the ability
 
 
 
-
-### getProjectByIdNew(req, res)
-
-This function retrieves a project by its ID from the database. It takes a request object `req` that contains the project ID in `req.params.id`, and a response object `res`.
-
-### updateProject(req, res)
-
-This function updates a project in the database. It takes a request object `req` that contains the project ID in `req.params.id` and the new project details in `req.body`, and a response object `res`.
-
-### deleteProjectnew(req, res)
-
-This function deletes a project from the database. It takes a request object `req` that contains the project ID in `req.params.id`, and a response object `res`.
-
-### getProjectsByDifficulty(req, res)
-
-This function retrieves projects by their difficulty from the database. It takes a request object `req` that contains the difficulty in `req.params.difficulty`, and a response object `res`.
-
-### getProjectsByCategory(req, res)
-
-This function retrieves projects by a specified category from the database. It takes a request object `req` that contains the category and value in `req.params`, and a response object `res`.
-
-### display(req, res)
-
-This function retrieves a project by its ID from the database and displays it. It takes a request object `req` that contains the project ID in `req.params.id`, and a response object `res`.
-
-### share(req, res)
-
-This function shares a project on social media. It takes a request object `req` and a response object `res`.
-
-### comment(req, res)
-
-This function adds a comment to a project. It takes a request object `req` that contains the project ID in `req.params.id` and the comment details in `req.body`, and a response object `res`.
-
-### like(req, res)
-
-This function adds a like to a project. It takes a request object `req` that contains the project ID in `req.params.id` and the user ID in `req.body`, and a response object `res`.
-
-### search(req, res)
-
-This function searches for projects in the database. It takes a request object `req` that contains the search query in `req.query.q`, and a response object `res`.
 
 ## Postman Testing
 
