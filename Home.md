@@ -1,1 +1,1 @@
-Welcome to the CommunityCraftAdvancedSoft wiki!
+Welcome to the Community Craft Advanced Software project wiki!
