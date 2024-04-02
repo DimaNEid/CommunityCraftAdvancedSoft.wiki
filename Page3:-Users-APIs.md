@@ -38,12 +38,12 @@ auth.js
 
 `POST /addSkill` add skill to user to user_skill table.
 
-##controller functions (auth.js)
+## controller functions (auth.js)
 
-###signup
+### signup
 insert all user information to user table in the database
 
-####request body
+#### request body
 -`username`: unique name.
 -`password': for security.
 -`FullName`:  user full name.
@@ -54,10 +54,10 @@ insert all user information to user table in the database
 -`Phone` :user phone number.
 -`socialLinks: user social social accounts links.
 
-####Behavior
+#### Behavior
 checks the `username` provided in request body, if it unique username allow to insert the user information to the database, and encrypt the password before insert it in database for more security.
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: { "message": "User registered successfully" }
@@ -67,16 +67,16 @@ Content: { "error": "Username already exists" }
 Code: 500
 Content: { "error": "Internal server error" }
 
-###Login
+### Login
 user login with authentication
 
-####request body
+#### Request body
 -`username`: user username.
 -`password`: user password.
 
-####behavior
+#### Behavior
 checks the username and password provided by request body, if it exist in database and correct allow the user to login and generate new valid JWT token for the new user (by using `verifyToken` middleware) and send it by response to the user with user id
-####responses
+####Responses
 Success Response:
 Code: 200
 Content: { "message": "Login successful", "token": "<JWT_token>" }
@@ -87,17 +87,17 @@ Content: { "message": "Invalid username or password" } (if the password is incor
 Code: 500
 Content: { "message": "Internal server error" } (for internal server errors)
 
-###Logout
+### Logout
 log out the user and prevent the user to do actions.
 
-####request body
+#### Request body
 -`valid JWT token`: for authentication.
 
 
-####behavior
+#### Behavior
 logout api invalidate the user JWT token by `blackList` middleware, so the user can not do any user action like update password, add skills and so on.
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: { "message": "Logout successful" }
@@ -105,17 +105,17 @@ Error Response:
 Code: 400
 Content: { "message": "Token not provided" }
 
-###update user bio
+### update user bio
 update the user bio information
 
-####request body
+#### Request body
 -`Bio`: the user interest and other information about the user.
 -`valid JWT token`: for authentication and attached to user id who want to update his/her bio.
 
-#### behavior
+#### Behavior
 check the JWT token (by verifyToken middleware), if it is valid update the user bio in database with the value provided in request body as JSON (string).
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: { "message": "User bio updated successfully" }
@@ -123,17 +123,17 @@ Error Response:
 Code: 500
 Content: { "message": "Token revoked. Please log in again" }
 
-###update user password
+### update user password
 update the user bio information
 
-####request body
+#### Request body
 -`new password`: the new user password.
 -`valid JWT token`: for authentication and attached to user id who want to update his/her profile password.
 
-#### behavior
+#### Behavior
 check the JWT token (by verifyToken middleware), if it is valid update the user password in database after encrypt it by (bcrypt) with the value provided in request body as JSON (string).
 
-###responses
+### Responses
 Success Response:
 Code: 200
 Content: { "message": "Password updated successfully" }
@@ -144,14 +144,14 @@ Content: { "message": "Token revoked. Please log in again" }
 ###update user username
 update the user username to new unique one 
 
-####request body
+#### Request body
 -`new username`: the user new username (should be unique).
 -`valid JWT token`: for authentication and attached to user id who want to update his/her username.
 
-#### behavior
+#### Behavior
 check the JWT token (by verifyToken middleware), if it is valid  and the username provided in request body is unique ,update the user username  in database with the value provided in request body as JSON (string).
 
-####response 
+#### Response 
 Success Response:
 Code: 200
 Content: { "message": "Username updated successfully" }
@@ -159,17 +159,17 @@ Error Response:
 Code: 500
 Content: { "message": "Token revoked. Please log in again" }
 
-###add skill
+### Add skill
 add new skill to skills_user table with skill id and attached to user id (as foreign key).
 
-####request body
+#### Request body
 -`skill name`: the name of skill which user want to add.
 -`valid JWT token`: for authentication.
 
-####behavior
+#### Behavior
 checks the JWT token provided, if it valid add skill to user according to JWT token provided to skills_user table which have the user id as foreign key. 
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: { "message": "Skill added successfully" }
@@ -179,16 +179,16 @@ Content: { "error": "Internal server error" } (for internal server errors)
 Content: { "error": "Failed to add skill" } (if the skill addition fails)
 
 
-###show user profile
+### Show user profile
 show the user all profile information
 
-####request body
+#### Request body
 -`valid JWT token`: for authentication.
 
-####behavior 
+#### Behavior 
 show the all user profile information except the password. 
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: Object containing the user profile information
@@ -198,23 +198,24 @@ Content: { "message": "User not found" }
 Code: 500
 Content: { "message": "Token revoked. Please log in again" }
 
-###show all users profile
+### Show all users profile
 show the all other users profile information
 
-####request body
+#### Request body
 -`valid JWT token`: for authentication.
 
-####behavior 
+#### Behavior 
 show the all other user profiles information except the password. 
 
-####responses
+#### Responses
 Success Response:
 Code: 200
 Content: Array of user profiles
 Error Response:
 Code: 500
 Content: { "message": "Token revoked. Please log in again" }
-##Test
+
+## Test
 
 For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation]
 
