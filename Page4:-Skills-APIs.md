@@ -1,5 +1,13 @@
 # skill APIs
 
+-**Show user skills**:
+
+`GET /showSkills` show the skills of the user who logged in.
+
+-**show user by skill id**:
+
+`POST /showUserBySkill` show the users by skill id (search by skill id).
+
 ### show user skills
  fetches a user's full name and the name of a specific skill associated with them.
 
