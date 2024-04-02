@@ -37,4 +37,4 @@ The Temp function utilizes the `Axios` library to make an HTTP GET request to th
 
 For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation]https://documenter.getpostman.com/view/33408997/2sA35JzL5n,
 
-see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
+For test code in addition to APIs,see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
