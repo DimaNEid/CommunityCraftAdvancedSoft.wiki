@@ -76,7 +76,7 @@ user login with authentication
 
 #### Behavior
 checks the username and password provided by request body, if it exist in database and correct allow the user to login and generate new valid JWT token for the new user (by using `verifyToken` middleware) and send it by response to the user with user id
-####Responses
+#### Responses
 Success Response:
 Code: 200
 Content: { "message": "Login successful", "token": "<JWT_token>" }
@@ -217,7 +217,7 @@ Content: { "message": "Token revoked. Please log in again" }
 
 ## Test
 
-For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation]https://web.postman.co/workspace/My-Workspace~0aff89a8-a3e3-4a76-8ecf-3adb60c9b1b5/collection/33408997-2c750fc1-cf3b-4bad-af34-f40e08c1119d?action=share&source=copy-link&creator=33408997,
+For detailed request formats, example responses, and further documentation, refer to our [Postman Published Documentation]https://documenter.getpostman.com/view/33408997/2sA35JzL5n,
 
 see [Postman Documentation -json-](https://schema.getpostman.com/json/collection/v2.1.0/collection.json).
 
