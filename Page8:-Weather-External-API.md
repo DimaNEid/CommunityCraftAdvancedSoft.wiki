@@ -2,6 +2,12 @@
 ### Overview
 The Temp function fetches the current temperature of a given city using the OpenWeatherMap API.
 
+-**city weather**:
+
+`GET /tempereture` integrate the user information to the database.
+
+
+
 #### Temp Function
 Description
 The Temp function retrieves the current temperature of a specified city in Celsius units.
@@ -11,14 +17,18 @@ This function is accessed by providing the name of the city as a parameter.
 
 #### Parameters
 -`city`: The name of the city for which the temperature is to be fetched.
-Method
-Method: Asynchronous function
-Endpoint: None (internal function)
+
+#### Request body
+-`city`: the name of the city the user want to fetch its temperature.
+
 #### Responses
 Success Response:
-Content: The current temperature of the specified city in Celsius.
+Content: The current temperature of the specified `city` in request body in Celsius.
+
 Error Response:
 Content: An error message indicating failure to fetch temperature data.
-Implementation Details
+
+
+
 #### Behavior
-The Temp function utilizes the Axios library to make an HTTP GET request to the OpenWeatherMap API. It retrieves the temperature data and returns it to the calling function.
+The Temp function utilizes the `Axios` library to make an HTTP GET request to the OpenWeatherMap API. It retrieves the temperature data and returns it to the calling function.
